@@ -1,0 +1,6 @@
+flask-app/venv/
+flask-app/__pycache__/
+flask-app/.pytest_cache/
+java-app/target/
+*.pyc
+__pycache__/

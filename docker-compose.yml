@@ -1,0 +1,20 @@
+services:
+  flask-app:
+    image: flask-app:1.0
+    container_name: flask-container
+    ports:
+      - "5000:5000"
+    networks:
+      - flask-java-network
+
+  java-app:
+    image: sathwika369/java-app:1.1
+    container_name: java-container
+    ports:
+      - "8081:8080"
+    networks:
+      - flask-java-network
+
+networks:
+  flask-java-network:
+    driver: bridge
