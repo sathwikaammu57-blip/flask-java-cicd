@@ -12,8 +12,8 @@ pipeline {
         stage('Test Flask') {
             steps {
                 dir('flask-app') {
-                    sh 'python3 -m pip install -r requirements.txt'
-                    sh 'python3 -m pytest -v'
+                    sh 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
+                    sh '.venv/bin/python -m pytest -v'
                 }
             }
         }
