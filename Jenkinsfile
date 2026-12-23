@@ -1,7 +1,9 @@
+
 pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Downloading project from GitHub'
@@ -12,8 +14,11 @@ pipeline {
         stage('Test Flask') {
             steps {
                 dir('flask-app') {
-                    sh 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
-                    sh '.venv/bin/python -m pytest -v'
+                    sh '''
+                        python3 -m venv .venv
+                        .venv/bin/pip install -r requirements.txt pytest
+                        .venv/bin/python -m pytest -v
+                    '''
                 }
             }
         }
@@ -44,4 +49,17 @@ pipeline {
             }
         }
     }
+
+    post {
+        success {
+            echo 'Flask and Java CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Please check Console Output.'
+        }
+    }
 }
+
+
+     
